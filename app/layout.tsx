@@ -55,12 +55,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 Projects
               </Link>
-              <Link
-                href="/Joga"
-                className="rounded-md px-3 py-2 text-sm font-medium text-[#334155] transition hover:bg-[#e9eef2] hover:text-[#172033]"
-              >
-                Joga
-              </Link>
             </div>
           </nav>
         </header>
