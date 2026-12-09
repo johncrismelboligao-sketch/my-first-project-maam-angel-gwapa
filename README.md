@@ -44,3 +44,29 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
     loading.tsx shows while the page is still loading, and error.tsx shows when the page throws an error.
     -Why must error.tsx start with "use client"?
     error.tsx must start with "use client" because error boundaries need client-side features like the retry button's onClick, which Server Components can't provide.
+
+## Favotire Button
+
+    Which file has "use client", and why does it need it?
+    favorite-button.tsx has it because it uses useState and an onClick handler, which only work in Client Components.
+
+    Why does your project page not have "use client"? 
+    The page only fetches and displays data and doesn't need state or event handlers, so it can stay a Server Component, and it only imports the small client component it needs.
+
+    What did the error say when you removed "use client"? 
+    It said useState only works in a Client Component and told me to add the "use client" directive to the file (copy the exact wording from your own screen).
+
+    If you refresh, does the button go back to "Add to favorites"? Why? 
+    Yes, because useState only stores the value in memory for that page load, so a refresh resets it to the default false.
+
+
+# Searchable Projects Page
+
+1 Which of your files are Client Components, and why?
+   `search-box.tsx` and `favorite-button.tsx` are Client Components because they use `useState` to remember the typed text and the favorite status.
+
+2 Why is your /projects page not a Client Component?
+   It only reads the project data and shows the list, so it needs no state or event handlers and can stay on the server.
+
+3 How does the list get from the server page to the search box?
+   The server page imports `projects` and passes it to `<SearchBox projects={projects} />` as a prop, and the search box filters that list.
